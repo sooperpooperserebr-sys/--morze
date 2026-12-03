@@ -119,9 +119,10 @@ input.onButtonPressed(Button.B, function () {
 })
 input.onPinPressed(TouchPin.P1, function () {
     if (home == 1) {
+        list.pop()
         basic.clearScreen()
-        basic.pause(200)
-        if (list.pop() == 0) {
+        basic.pause(100)
+        if (list[list.length - 1] == 0) {
             basic.showLeds(`
                 . . . . .
                 . . . . .
@@ -129,7 +130,7 @@ input.onPinPressed(TouchPin.P1, function () {
                 . . . . .
                 . . . . .
                 `)
-        } else if (list.pop() == 1) {
+        } else if (list[list.length - 1] == 1) {
             basic.showLeds(`
                 . . . . .
                 . . . . .
@@ -138,9 +139,8 @@ input.onPinPressed(TouchPin.P1, function () {
                 . . . . .
                 `)
         } else {
-        	
+            basic.clearScreen()
         }
-        list.pop()
     }
 })
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
