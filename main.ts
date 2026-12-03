@@ -99,14 +99,17 @@ input.onButtonPressed(Button.A, function () {
             . . . . .
             . . . . .
             `)
-    } else {
+    } else if (group > 1) {
         group += -1
+        basic.showNumber(group)
+    } else {
         basic.showNumber(group)
     }
 })
 input.onPinPressed(TouchPin.P2, function () {
     home = 0
-    group = 0
+    group = 1
+    basic.showNumber(group)
 })
 input.onButtonPressed(Button.B, function () {
     if (home == 1) {
@@ -124,25 +127,45 @@ input.onButtonPressed(Button.B, function () {
     }
 })
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
-    radio.sendNumber(2)
-    basic.showLeds(`
-        . . . . .
-        # # # # #
-        # . . . #
-        # # # # #
-        . . . . .
-        `)
-    basic.pause(200)
-    basic.showLeds(`
-        . . . . .
-        . . . . .
-        . . . . .
-        . . . . .
-        . . . . .
-        `)
+    if (home == 1) {
+        radio.sendNumber(2)
+        basic.showLeds(`
+            . . . . .
+            # # # # #
+            # . . . #
+            # # # # #
+            . . . . .
+            `)
+        basic.pause(200)
+        basic.showLeds(`
+            . . . . .
+            . . . . .
+            . . . . .
+            . . . . .
+            . . . . .
+            `)
+    } else {
+        home = 1
+        basic.showLeds(`
+            . . . # .
+            . . . # .
+            # # # # #
+            # . # # #
+            # # # # #
+            `)
+        basic.pause(200)
+        basic.showLeds(`
+            . . . . .
+            . . . . .
+            . . . . .
+            . . . . .
+            . . . . .
+            `)
+    }
 })
 let group = 0
 let home = 0
 let list: number[] = []
 list = []
 home = 0
+group = 1
