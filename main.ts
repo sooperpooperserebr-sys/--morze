@@ -1,22 +1,8 @@
 radio.onReceivedNumber(function (receivedNumber) {
     if (receivedNumber == 0) {
-        basic.showLeds(`
-            . . . . .
-            . . . . .
-            . . # . .
-            . . . . .
-            . . . . .
-            `)
         list.push(0)
         music.play(music.tonePlayable(262, music.beat(BeatFraction.Quarter)), music.PlaybackMode.UntilDone)
     } else if (receivedNumber == 1) {
-        basic.showLeds(`
-            . . . . .
-            . . . . .
-            . # # # .
-            . . . . .
-            . . . . .
-            `)
         list.push(1)
         music.play(music.tonePlayable(262, music.beat(BeatFraction.Whole)), music.PlaybackMode.UntilDone)
     } else {
@@ -104,16 +90,59 @@ function перевод () {
     }
 }
 input.onButtonPressed(Button.A, function () {
-    radio.sendNumber(0)
+    if (home == 1) {
+        radio.sendNumber(0)
+        basic.showLeds(`
+            . . . . .
+            . . . . .
+            . . # . .
+            . . . . .
+            . . . . .
+            `)
+    } else {
+        group += -1
+        basic.showNumber(group)
+    }
+})
+input.onPinPressed(TouchPin.P2, function () {
+    home = 0
+    group = 0
 })
 input.onButtonPressed(Button.B, function () {
-    radio.sendNumber(1)
+    if (home == 1) {
+        radio.sendNumber(1)
+        basic.showLeds(`
+            . . . . .
+            . . . . .
+            . # # # .
+            . . . . .
+            . . . . .
+            `)
+    } else {
+        group += 1
+        basic.showNumber(group)
+    }
 })
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
     radio.sendNumber(2)
+    basic.showLeds(`
+        . . . . .
+        # # # # #
+        # . . . #
+        # # # # #
+        . . . . .
+        `)
+    basic.pause(200)
+    basic.showLeds(`
+        . . . . .
+        . . . . .
+        . . . . .
+        . . . . .
+        . . . . .
+        `)
 })
+let group = 0
+let home = 0
 let list: number[] = []
 list = []
-basic.forever(function () {
-	
-})
+home = 0
