@@ -1,97 +1,83 @@
-radio.onReceivedNumber(function (receivedNumber) {
-    if (receivedNumber == 0) {
-        list.push(0)
-        music.play(music.tonePlayable(262, music.beat(BeatFraction.Quarter)), music.PlaybackMode.UntilDone)
-    } else if (receivedNumber == 1) {
-        list.push(1)
-        music.play(music.tonePlayable(262, music.beat(BeatFraction.Whole)), music.PlaybackMode.UntilDone)
-    } else {
-        перевод()
-        list = []
-        basic.pause(500)
-    }
-    basic.clearScreen()
-})
 function перевод () {
     if (list[0] == 1 && list[1] == 1 && (list[2] == 1 && (list[3] == 1 && list[4] == 1))) {
-        basic.showNumber(0)
+        strouk = "0"
     } else if (list[0] == 1 && list[1] == 1 && (list[2] == 1 && (list[3] == 1 && list[4] == 0))) {
-        basic.showNumber(9)
+        strouk = "9"
     } else if (list[0] == 1 && list[1] == 1 && (list[2] == 1 && (list[3] == 0 && list[4] == 0))) {
-        basic.showNumber(8)
+        strouk = "8"
     } else if (list[0] == 1 && list[1] == 1 && (list[2] == 0 && (list[3] == 0 && list[4] == 0))) {
-        basic.showNumber(7)
+        strouk = "7"
     } else if (list[0] == 1 && list[1] == 0 && (list[2] == 0 && (list[3] == 0 && list[4] == 0))) {
-        basic.showNumber(6)
+        strouk = "6"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 0 && (list[3] == 0 && list[4] == 0))) {
-        basic.showNumber(5)
+        strouk = "5"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 0 && (list[3] == 0 && list[4] == 1))) {
-        basic.showNumber(4)
+        strouk = "4"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 0 && (list[3] == 1 && list[4] == 1))) {
-        basic.showNumber(3)
+        strouk = "3"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 1 && (list[3] == 1 && list[4] == 1))) {
-        basic.showNumber(2)
+        strouk = "2"
     } else if (list[0] == 0 && list[1] == 1 && (list[2] == 1 && (list[3] == 1 && list[4] == 1))) {
-        basic.showNumber(1)
+        strouk = "1"
     } else if (list[0] == 1 && list[1] == 1 && (list[2] == 0 && list[3] == 0)) {
-        basic.showString("z")
+        strouk = "z"
     } else if (list[0] == 1 && list[1] == 0 && (list[2] == 1 && list[3] == 1)) {
-        basic.showString("y")
+        strouk = "y"
     } else if (list[0] == 1 && list[1] == 0 && (list[2] == 0 && list[3] == 1)) {
-        basic.showString("x")
+        strouk = "x"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 0 && list[3] == 1)) {
-        basic.showString("v")
+        strouk = "v"
     } else if (list[0] == 0 && list[1] == 1 && (list[2] == 1 && list[3] == 1)) {
-        basic.showString("j")
+        strouk = "j"
     } else if (list[0] == 0 && list[1] == 1 && (list[2] == 0 && list[3] == 0)) {
-        basic.showString("l")
+        strouk = "l"
     } else if (list[0] == 0 && list[1] == 1 && (list[2] == 1 && list[3] == 0)) {
-        basic.showString("p")
+        strouk = "p"
     } else if (list[0] == 1 && list[1] == 1 && (list[2] == 0 && list[3] == 1)) {
-        basic.showString("q")
+        strouk = "q"
     } else if (list[0] == 1 && list[1] == 0 && (list[2] == 0 && list[3] == 0)) {
-        basic.showString("b")
+        strouk = "b"
     } else if (list[0] == 1 && list[1] == 0 && (list[2] == 1 && list[3] == 0)) {
-        basic.showString("c")
+        strouk = "c"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 1 && list[3] == 0)) {
-        basic.showString("f")
+        strouk = "f"
     } else if (list[0] == 0 && list[1] == 0 && (list[2] == 0 && list[3] == 0)) {
-        basic.showString("h")
+        strouk = "h"
     } else if (list[0] == 0 && list[1] == 1 && list[2] == 1) {
-        basic.showString("w")
+        strouk = "w"
     } else if (list[0] == 0 && list[1] == 0 && list[2] == 1) {
-        basic.showString("u")
+        strouk = "u"
     } else if (list[0] == 0 && list[1] == 0 && list[2] == 0) {
-        basic.showString("s")
+        strouk = "s"
     } else if (list[0] == 0 && list[1] == 1 && list[2] == 0) {
-        basic.showString("r")
+        strouk = "r"
     } else if (list[0] == 1 && list[1] == 1 && list[2] == 1) {
-        basic.showString("o")
+        strouk = "o"
     } else if (list[0] == 1 && list[1] == 0 && list[2] == 1) {
-        basic.showString("k")
+        strouk = "k"
     } else if (list[0] == 1 && list[1] == 1 && list[2] == 0) {
-        basic.showString("g")
+        strouk = "g"
     } else if (list[0] == 1 && list[1] == 0 && list[2] == 0) {
-        basic.showString("d")
+        strouk = "d"
     } else if (list[0] == 1 && list[1] == 0) {
-        basic.showString("n")
+        strouk = "n"
     } else if (list[0] == 1 && list[1] == 1) {
-        basic.showString("m")
+        strouk = "m"
     } else if (list[0] == 0 && list[1] == 0) {
-        basic.showString("i")
+        strouk = "i"
     } else if (list[0] == 0 && list[1] == 1) {
-        basic.showString("a")
+        strouk = "a"
     } else if (list[0] == 1) {
-        basic.showString("t")
+        strouk = "t"
     } else if (list[0] == 0) {
-        basic.showString("e")
+        strouk = "e"
     } else {
     	
     }
 }
 input.onButtonPressed(Button.A, function () {
     if (home == 1) {
-        radio.sendNumber(0)
+        list.push(0)
         basic.showLeds(`
             . . . . .
             . . . . .
@@ -111,9 +97,14 @@ input.onPinPressed(TouchPin.P2, function () {
     group = 1
     basic.showNumber(group)
 })
+radio.onReceivedString(function (receivedString) {
+    basic.showString(receivedString)
+    basic.pause(200)
+    basic.clearScreen()
+})
 input.onButtonPressed(Button.B, function () {
     if (home == 1) {
-        radio.sendNumber(1)
+        list.push(1)
         basic.showLeds(`
             . . . . .
             . . . . .
@@ -126,9 +117,38 @@ input.onButtonPressed(Button.B, function () {
         basic.showNumber(group)
     }
 })
+input.onPinPressed(TouchPin.P1, function () {
+    if (home == 1) {
+        basic.clearScreen()
+        basic.pause(200)
+        if (list.pop() == 0) {
+            basic.showLeds(`
+                . . . . .
+                . . . . .
+                . . # . .
+                . . . . .
+                . . . . .
+                `)
+        } else if (list.pop() == 1) {
+            basic.showLeds(`
+                . . . . .
+                . . . . .
+                . # # # .
+                . . . . .
+                . . . . .
+                `)
+        } else {
+        	
+        }
+        list.pop()
+    }
+})
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
     if (home == 1) {
-        radio.sendNumber(2)
+        перевод()
+        list = []
+        radio.sendString(strouk)
+        strouk = ""
         basic.showLeds(`
             . . . . .
             # # # # #
@@ -136,16 +156,11 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
             # # # # #
             . . . . .
             `)
-        basic.pause(200)
-        basic.showLeds(`
-            . . . . .
-            . . . . .
-            . . . . .
-            . . . . .
-            . . . . .
-            `)
+        basic.pause(100)
+        basic.clearScreen()
     } else {
         home = 1
+        radio.setGroup(group)
         basic.showLeds(`
             . . . # .
             . . . # .
@@ -154,15 +169,10 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
             # # # # #
             `)
         basic.pause(200)
-        basic.showLeds(`
-            . . . . .
-            . . . . .
-            . . . . .
-            . . . . .
-            . . . . .
-            `)
+        basic.clearScreen()
     }
 })
+let strouk = ""
 let group = 0
 let home = 0
 let list: number[] = []
